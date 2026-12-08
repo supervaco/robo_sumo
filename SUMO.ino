@@ -17,6 +17,7 @@
 
 const float DISTANCIA_MAXIMA = 400.0;
 
+// calcula a distancia do objeto mais proximo a frente do sensor
 float calcular_distancia() {
   digitalWrite(trigger, LOW);
   delayMicroseconds(2);
@@ -33,6 +34,7 @@ float calcular_distancia() {
   return min(DISTANCIA_MAXIMA, (velocidade * tempo) / 2.0f);
 }
 
+// Algoritmo de ordenação crescente
 void bubble_sort(float v[], int n) {
   for (int i = 0; i < n - 1; i++) {
     bool trocou = false;
@@ -50,6 +52,7 @@ void bubble_sort(float v[], int n) {
   }
 }
 
+//Função que retorna a mediana de um array
 float mediana(float distancias[], int n) {
   bubble_sort(distancias, n);
 
@@ -59,6 +62,7 @@ float mediana(float distancias[], int n) {
   return (distancias[n / 2 - 1] + distancias[n / 2]) / 2.0f;
 }
 
+// Função que calcula a mediana dos valores das distancias lidas pelo sensor
 float distancia_filtrada() {
   float amostras[valores_distancia];
 
@@ -70,6 +74,7 @@ float distancia_filtrada() {
   return mediana(amostras, valores_distancia);
 }
 
+// verifica se o alvo está na distancia ideal para ataque
 bool detectar_alvo() {
   if (distancia_filtrada() <= 50) {
     return true;
